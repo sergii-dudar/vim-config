@@ -41,6 +41,8 @@ def Test()
     g:LspEnable()
     edit proj/main.lua
     g:Check('the server gets ready', g:WaitFor(() => g:LspServerReady(), wait_limit_ms))
+    # a balloon under the mouse would make the terminal report every movement of the mouse: the cursor flickers
+    g:Check('the plugin asks for no balloons', !&balloonevalterm && empty(&balloonexpr))
     g:Equal('attached server', 'lua_ls', langserver.Names())
 
     # what OnAttach of plugins/lsp.vim sets up

@@ -5,7 +5,8 @@ vim9script
 #
 # • Run — run a command in the output window: {cmd, cwd, env, title, on_exit, after_build}
 # • RunShell — the same for a shell command line (the strategy vim-test uses, plugins/runner.vim)
-# • RunCurrent — run the file of the current buffer with the command of its file type
+# • RunCurrent — run the file of the current buffer with the command of its file type; a Markdown text is not
+#   run but shown, as a page in the browser (autoload/modules/preview.vim)
 # • RunLast — run the last command again
 # • Stop — stop the running command
 # • ToggleOutput — show / hide the output window
@@ -13,6 +14,7 @@ vim9script
 # • WhenOutput — call a function once the output of the running command has a line that matches a pattern
 
 import autoload 'utils/notify.vim'
+import autoload 'modules/preview.vim'
 import autoload 'modules/java/run.vim' as java
 
 const output_rows = 10
@@ -188,6 +190,11 @@ export def RunCurrent()
         silent update
         source %
         notify.Info('Sourced ' .. expand('%:t'))
+        return
+    endif
+    if preview.Shows(&filetype)
+        # a text to read, not a program
+        preview.Open()
         return
     endif
     if !commands->has_key(&filetype)

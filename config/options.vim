@@ -106,10 +106,15 @@ if !has('gui_running')
         set ttymouse=sgr
     endif
 
-    # Cursor shape: bar in insert mode, underline in replace mode, block otherwise.
+    # Cursor shape: bar in insert mode, underline in replace mode, block otherwise. The even numbers are the
+    # shapes that do not blink, as the cursor of Neovim does not.
     &t_SI = "\e[6 q"
     &t_SR = "\e[4 q"
     &t_EI = "\e[2 q"
+    # kitty's code for "show the cursor" also says "blink" (cnorm in its terminfo). Vim sends that code after
+    # every redraw, and the shape only when the mode changes: without tmux in between, the cursor would blink
+    # in kitty whatever its shape.
+    &t_ve = substitute(&t_ve, "\\V\e[?12h", '', '')
 
     # Underline styles. Under tmux Vim takes them from terminfo, where `Cs` is "set cursor colour" and `ds` is
     # "disable status line": every undercurl would send one of those instead.

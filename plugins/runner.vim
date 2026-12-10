@@ -9,6 +9,9 @@ vim9script
 #   <leader>tv  report: all tests (Java)      <leader>tO  output of the test under the cursor (Java)
 #   <leader>tL  load the report of the last run (Java)
 #
+# In a Markdown buffer <leader>rr shows the text instead: as a page in the browser that follows the editing
+# (autoload/modules/preview.vim, live-preview.nvim in the Neovim config).
+#
 # The output is a terminal window at the bottom (autoload/modules/runner.vim). Java tests go through the JUnit
 # console launcher with the class path of jdtls (autoload/modules/java/run.vim); the other languages through
 # vim-test, which knows pytest, go test, cargo, busted, jest, dotnet test, ...
@@ -26,6 +29,9 @@ g:test#echo_command = 0
 if executable('cargo-nextest')
     g:test#rust#runner = 'cargonextest'
 endif
+
+# the page of the preview and its renderers: loaded and set up by the first preview
+plug#('previm/previm', {on: []})
 
 # {kind}: 'method', 'file' or 'all'.
 def Test(kind: string)

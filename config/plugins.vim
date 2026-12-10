@@ -10,7 +10,7 @@ vim9script
 #   plugins/git.vim         fugitive, gitgutter, lazygit
 #   plugins/lsp.vim         language servers, completion, snippets, formatting
 #   plugins/java.vim        jdtls and the Java keys
-#   plugins/runner.vim      run and test keys
+#   plugins/runner.vim      run and test keys, Markdown preview
 #   plugins/debug.vim       debugger (vimspector)
 #   plugins/tools.vim       databases (dadbod)
 #

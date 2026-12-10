@@ -185,6 +185,10 @@ const options = {
     showDiagWithVirtualText: true,
     diagVirtualTextAlign: 'after',
     showDiagInPopup: true,
+    # A diagnostic in a balloon under the mouse needs 'balloonevalterm': the terminal then reports every
+    # movement of the mouse and Vim hides and shows the cursor for each report, so the cursor flickers while
+    # the mouse moves. The text of a diagnostic is behind its line already.
+    showDiagInBalloon: false,
     showDiagOnStatusLine: false,
     diagSignErrorText: "",
     diagSignWarningText: "",

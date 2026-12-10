@@ -48,6 +48,20 @@ def Test()
     g:Check('the debugger is not loaded at start', !exists('*vimspector#Launch'))
     setfiletype lua
     g:Check('a lua buffer loads the LSP plugin', exists('g:loaded_lsp') && exists(':LspHover') == 2)
+
+    # The cursor does not blink. In kitty the code that shows the cursor would also start its blinking. Only an
+    # ordinary start reads the codes of the terminal, so another Vim is asked; nothing is checked where kitty is
+    # not installed.
+    system('infocmp xterm-kitty')
+    if v:shell_error == 0
+        const answer = $TEST_TMP .. '/cursor-codes'
+        const report = $'call writefile([&t_ve, &t_EI, &t_SI, &t_SR], "{answer}")'
+        system($'TERM=xterm-kitty {shellescape(v:progpath)} -N -u {shellescape(g:vim_config_dir .. "/vimrc")} --not-a-term'
+            .. $' -c {shellescape(report)} -c "qa!" </dev/null >/dev/null 2>&1')
+        const codes = readfile(answer)
+        g:Equal('kitty: showing the cursor does not start its blinking', "\e[?25h", codes[0])
+        g:Equal('the shapes are the ones that do not blink', ["\e[2 q", "\e[6 q", "\e[4 q"], codes[1 : 3])
+    endif
 enddef
 
 g:RunTest(Test)

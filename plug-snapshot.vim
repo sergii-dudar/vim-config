@@ -10,6 +10,7 @@ silent! let g:plugs['lightline.vim'].commit = '255f61db1a4cc36ee11eb479261d6bc47
 silent! let g:plugs['link.vim'].commit = '53e09621fc0dcee54e3231422029be19dab75018'
 silent! let g:plugs['log-highlight.nvim'].commit = 'b2e00cfd41ca94338265a595f3f3f423d9f9322e'
 silent! let g:plugs['lsp'].commit = 'c6bf81c9e28c47fd8b16a358376db447ed4577ae'
+silent! let g:plugs['previm'].commit = '62c86c63acd88f3f86e5613ce9396fd7ce269539'
 silent! let g:plugs['quick-scope'].commit = '6cee1d9e0b9ac0fbffeb538d4a5ba9f5628fabbc'
 silent! let g:plugs['splitjoin.vim'].commit = '659635fd768d8061b0db89a1ecb4611718a41277'
 silent! let g:plugs['targets.vim'].commit = '6325416da8f89992b005db3e4517aaef0242602e'

@@ -24,6 +24,8 @@ the same keys and the same theme on Vim 9, without Lua. Smaller on purpose, and 
   runs in a headless `nvim` for each format; without `nvim`, jdtls alone) · missing classes and MapStruct
   implementations are rebuilt after the start
 - **Run / test:** `<leader>r…` / `<leader>t…` in a terminal at the bottom; vim-test for the other languages
+- **Markdown preview:** `<leader>rr` in a Markdown buffer opens it as a page in the browser that follows the
+  editing ([previm](https://github.com/previm/previm))
 - **Debug:** vimspector on `F1`–`F12` with Mason's debug adapters (Python, Java through jdtls); needs `+python3`
 - **Built into Vim:** `gc` comments, yank highlight, editorconfig, insert and command-line completion
 
