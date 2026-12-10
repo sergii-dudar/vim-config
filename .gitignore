@@ -18,6 +18,3 @@ target/
 **/DO_NOT_MODIFY_ANYTHING_IN_THIS_DIRECTORY
 **/LICENSE
 nvim.log
-
-!AGENTS.md
-!CLAUDE.md
