@@ -1,0 +1,471 @@
+{
+  "println": {
+    "prefix": "o",
+    "body": [
+      "System.out.println(${1:value});"
+    ],
+    "description": "println"
+  },
+  "class": {
+    "prefix": "c",
+    "body": [
+      "public class ${1:$TM_FILENAME_BASE} {",
+      "\t$2",
+      "}"
+    ],
+    "description": "class"
+  },
+  "main method": {
+    "prefix": "main",
+    "body": [
+      "public static void main(String[] args) {",
+      "\t$1",
+      "}"
+    ],
+    "description": "main method"
+  },
+  "class with a main method": {
+    "prefix": "mainc",
+    "body": [
+      "public class ${1:$TM_FILENAME_BASE} {",
+      "\tpublic static void main(String[] args) {",
+      "\t\t$2",
+      "\t}",
+      "}"
+    ],
+    "description": "class with a main method"
+  },
+  "method": {
+    "prefix": "f",
+    "body": [
+      "${1|public,private,protected|} ${2:void} ${3:name}($4) {",
+      "\t$5",
+      "}"
+    ],
+    "description": "method"
+  },
+  "for over an array": {
+    "prefix": "for",
+    "body": [
+      "for(int ${1:i} = 0; $1 < ${2:list}.length; $1++) {",
+      "\t$3",
+      "}"
+    ],
+    "description": "for over an array"
+  },
+  "return": {
+    "prefix": "r",
+    "body": [
+      "return $1"
+    ],
+    "description": "return"
+  },
+  "field": {
+    "prefix": "v",
+    "body": [
+      "${1|private,public,protected|} ${2:type} ${3:name} = ${4:value};"
+    ],
+    "description": "field"
+  },
+  "static field": {
+    "prefix": "vs",
+    "body": [
+      "${1|private,public,protected|} static ${2:type} ${3:name} = ${4:value};"
+    ],
+    "description": "static field"
+  },
+  "String field": {
+    "prefix": "sf",
+    "body": [
+      "String $1;"
+    ],
+    "description": "String field"
+  },
+  "public static final": {
+    "prefix": "psf",
+    "body": [
+      "public static final "
+    ],
+    "description": "public static final"
+  },
+  "private static final": {
+    "prefix": "prsf",
+    "body": [
+      "private static final "
+    ],
+    "description": "private static final"
+  },
+  "String": {
+    "prefix": "str",
+    "body": [
+      "String"
+    ],
+    "description": "String"
+  },
+  "Integer": {
+    "prefix": "ing",
+    "body": [
+      "Integer"
+    ],
+    "description": "Integer"
+  },
+  "BigDecimal": {
+    "prefix": "bd",
+    "body": [
+      "BigDecimal"
+    ],
+    "description": "BigDecimal",
+    "imports": [
+      "java.math.BigDecimal"
+    ]
+  },
+  "throw NotImplementedException": {
+    "prefix": "nie",
+    "body": [
+      "throw new NotImplementedException();"
+    ],
+    "description": "throw NotImplementedException",
+    "imports": [
+      "org.apache.commons.lang3.NotImplementedException"
+    ]
+  },
+  "@SuppressWarnings(\"unused\")": {
+    "prefix": "@sunused",
+    "body": [
+      "@SuppressWarnings(\"unused\")"
+    ],
+    "description": "@SuppressWarnings(\"unused\")"
+  },
+  "@SuppressWarnings(\"resource\")": {
+    "prefix": "@sresource",
+    "body": [
+      "@SuppressWarnings(\"resource\")"
+    ],
+    "description": "@SuppressWarnings(\"resource\")"
+  },
+  "@SuppressWarnings(\"rawtypes\")": {
+    "prefix": "@srawtypes",
+    "body": [
+      "@SuppressWarnings(\"rawtypes\")"
+    ],
+    "description": "@SuppressWarnings(\"rawtypes\")"
+  },
+  "@SuppressWarnings(\"deprecation\")": {
+    "prefix": "@sdeprecated",
+    "body": [
+      "@SuppressWarnings(\"deprecation\")"
+    ],
+    "description": "@SuppressWarnings(\"deprecation\")"
+  },
+  "@SuppressWarnings(\"unchecked\")": {
+    "prefix": "@sunchecked",
+    "body": [
+      "@SuppressWarnings(\"unchecked\")"
+    ],
+    "description": "@SuppressWarnings(\"unchecked\")"
+  },
+  "Type.builder().<methods>.build();": {
+    "prefix": "buildsnip",
+    "body": [
+      "${JAVA_BUILDER_TYPE}.builder().$1.build();"
+    ],
+    "description": "Type.builder().<methods>.build(); for the type of the variable that is being assigned"
+  },
+  "@FieldDefaults private final": {
+    "prefix": "@fieldd",
+    "body": [
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "@FieldDefaults private final",
+    "imports": [
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults"
+    ]
+  },
+  "@FieldDefaults private": {
+    "prefix": "@fieldd-private",
+    "body": [
+      "@FieldDefaults(level = AccessLevel.PRIVATE)"
+    ],
+    "description": "@FieldDefaults private",
+    "imports": [
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults"
+    ]
+  },
+  "@FieldDefaults protected": {
+    "prefix": "@fieldd-protected",
+    "body": [
+      "@FieldDefaults(level = AccessLevel.PROTECTED)"
+    ],
+    "description": "@FieldDefaults protected",
+    "imports": [
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults"
+    ]
+  },
+  "@Value @Builder": {
+    "prefix": "@val",
+    "body": [
+      "@Value",
+      "@Builder"
+    ],
+    "description": "@Value @Builder",
+    "imports": [
+      "lombok.Builder",
+      "lombok.Value"
+    ]
+  },
+  "@Mapper": {
+    "prefix": "@mapper",
+    "body": [
+      "@Mapper(unmappedTargetPolicy = ReportingPolicy.${1|ERROR,WARN|})"
+    ],
+    "description": "@Mapper",
+    "imports": [
+      "org.mapstruct.Mapper",
+      "org.mapstruct.ReportingPolicy"
+    ]
+  },
+  "@Mapping target, source": {
+    "prefix": "@mapping",
+    "body": [
+      "@Mapping(target = \"$1\", source = \"$2\")"
+    ],
+    "description": "@Mapping target, source",
+    "imports": [
+      "org.mapstruct.Mapping"
+    ]
+  },
+  "@Mapping ignore": {
+    "prefix": "@mapping-ignore",
+    "body": [
+      "@Mapping(target = \"$1\", ignore = true)"
+    ],
+    "description": "@Mapping ignore",
+    "imports": [
+      "org.mapstruct.Mapping"
+    ]
+  },
+  "@Mapping expression": {
+    "prefix": "@mapping-expression",
+    "body": [
+      "@Mapping(target = \"$1\", expression = \"java($2)\")"
+    ],
+    "description": "@Mapping expression",
+    "imports": [
+      "org.mapstruct.Mapping"
+    ]
+  },
+  "@ValueMapping target, source": {
+    "prefix": "@vmapping",
+    "body": [
+      "@ValueMapping(target = \"$1\", source = \"$2\")"
+    ],
+    "description": "@ValueMapping target, source",
+    "imports": [
+      "org.mapstruct.ValueMapping"
+    ]
+  },
+  "@ValueMapping throw on anything unmapped": {
+    "prefix": "@vmapping-throw",
+    "body": [
+      "@ValueMapping(target = MappingConstants.THROW_EXCEPTION, source = MappingConstants.ANY_UNMAPPED)"
+    ],
+    "description": "@ValueMapping throw on anything unmapped",
+    "imports": [
+      "org.mapstruct.ValueMapping",
+      "org.mapstruct.MappingConstants"
+    ]
+  },
+  "@ConfigurationProperties": {
+    "prefix": "@properties",
+    "body": [
+      "@Validated",
+      "@ConfigurationProperties"
+    ],
+    "description": "@ConfigurationProperties",
+    "imports": [
+      "org.springframework.boot.context.properties.ConfigurationProperties",
+      "org.springframework.validation.annotation.Validated"
+    ]
+  },
+  "@RestController": {
+    "prefix": "@controller",
+    "body": [
+      "@Slf4j",
+      "@RestController",
+      "@RequiredArgsConstructor",
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "@RestController",
+    "imports": [
+      "lombok.RequiredArgsConstructor",
+      "lombok.extern.slf4j.Slf4j",
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults",
+      "org.springframework.web.bind.annotation.RestController"
+    ]
+  },
+  "@Component with Lombok": {
+    "prefix": "@component",
+    "body": [
+      "@Slf4j",
+      "@Component",
+      "@RequiredArgsConstructor",
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "@Component with Lombok",
+    "imports": [
+      "lombok.RequiredArgsConstructor",
+      "lombok.extern.slf4j.Slf4j",
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults",
+      "org.springframework.stereotype.Component"
+    ]
+  },
+  "@Configuration with Lombok": {
+    "prefix": "@component-configuration",
+    "body": [
+      "@Slf4j",
+      "@Configuration",
+      "@RequiredArgsConstructor",
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "@Configuration with Lombok",
+    "imports": [
+      "lombok.RequiredArgsConstructor",
+      "lombok.extern.slf4j.Slf4j",
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults",
+      "org.springframework.context.annotation.Configuration"
+    ]
+  },
+  "@Service with Lombok": {
+    "prefix": "@component-service",
+    "body": [
+      "@Slf4j",
+      "@Service",
+      "@RequiredArgsConstructor",
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "@Service with Lombok",
+    "imports": [
+      "lombok.RequiredArgsConstructor",
+      "lombok.extern.slf4j.Slf4j",
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults",
+      "org.springframework.stereotype.Service"
+    ]
+  },
+  "@Repository with Lombok": {
+    "prefix": "@component-repository",
+    "body": [
+      "@Slf4j",
+      "@Repository",
+      "@RequiredArgsConstructor",
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "@Repository with Lombok",
+    "imports": [
+      "lombok.RequiredArgsConstructor",
+      "lombok.extern.slf4j.Slf4j",
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults",
+      "org.springframework.stereotype.Repository"
+    ]
+  },
+  "use case @Component": {
+    "prefix": "@usecase",
+    "body": [
+      "@Slf4j",
+      "@Component",
+      "@RequiredArgsConstructor",
+      "@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)"
+    ],
+    "description": "use case @Component",
+    "imports": [
+      "lombok.RequiredArgsConstructor",
+      "lombok.extern.slf4j.Slf4j",
+      "lombok.AccessLevel",
+      "lombok.experimental.FieldDefaults",
+      "org.springframework.stereotype.Component"
+    ]
+  },
+  "assertThat isEqualTo": {
+    "prefix": "assertEq",
+    "body": [
+      "Assertions.assertThat($1).isEqualTo($2);",
+      "$0"
+    ],
+    "description": "assertThat isEqualTo",
+    "imports": [
+      "org.assertj.core.api.Assertions"
+    ]
+  },
+  "@ParameterizedTest @MethodSource": {
+    "prefix": "@test-method",
+    "body": [
+      "@ParameterizedTest",
+      "@MethodSource(\"${1:methodSourceName}\")",
+      "void ${2:testName}(${3:Object} ${4:param}) {",
+      "\t$5",
+      "}",
+      "",
+      "static Stream<${6:Object}> $1() {",
+      "\treturn Stream.of($7);",
+      "}"
+    ],
+    "description": "@ParameterizedTest @MethodSource",
+    "imports": [
+      "org.junit.jupiter.params.ParameterizedTest",
+      "org.junit.jupiter.params.provider.MethodSource",
+      "java.util.stream.Stream"
+    ]
+  },
+  "@Test": {
+    "prefix": "@test",
+    "body": [
+      "@Test",
+      "void ${1:testName}() {",
+      "\t$2",
+      "}"
+    ],
+    "description": "@Test",
+    "imports": [
+      "org.junit.jupiter.api.Test"
+    ]
+  },
+  "@ParameterizedTest @CsvSource": {
+    "prefix": "@test-csv",
+    "body": [
+      "@ParameterizedTest",
+      "@CsvSource({",
+      "\t\"${1:arg1, arg2}\"",
+      "})",
+      "void ${2:testName}() {",
+      "\t$3",
+      "}"
+    ],
+    "description": "@ParameterizedTest @CsvSource",
+    "imports": [
+      "org.junit.jupiter.params.ParameterizedTest",
+      "org.junit.jupiter.params.provider.CsvSource"
+    ]
+  },
+  "@ParameterizedTest @EnumSource": {
+    "prefix": "@test-enum",
+    "body": [
+      "@ParameterizedTest",
+      "@EnumSource(value = ${1:Enum}.class, names = {\"${2:ENUM_ARG1}\", \"${3:ENUM_ARG2}\"})",
+      "void ${4:testName}() {",
+      "\t$5",
+      "}"
+    ],
+    "description": "@ParameterizedTest @EnumSource",
+    "imports": [
+      "org.junit.jupiter.params.ParameterizedTest",
+      "org.junit.jupiter.params.provider.EnumSource"
+    ]
+  }
+}

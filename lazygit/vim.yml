@@ -1,0 +1,8 @@
+# Loaded on top of the normal lazygit config when lazygit runs inside Vim (<leader>gg, see
+# autoload/utils/terminal.vim): "edit" opens the file in that Vim instead of starting a nested editor.
+# $VIM_EDIT is set by Vim to bin/vim-edit of this config.
+os:
+  edit: '"$VIM_EDIT" {{filename}}'
+  editAtLine: '"$VIM_EDIT" {{filename}} {{line}}'
+  openDirInEditor: '"$VIM_EDIT" {{dir}}'
+  editInTerminal: false

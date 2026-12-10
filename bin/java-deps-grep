@@ -1,0 +1,23 @@
+#!/bin/sh
+# java-deps-grep <filtered-list> <all-list> <query>
+#
+# ripgrep over the sources of the dependencies of a Java project, for the grep picker of
+# autoload/modules/java/deps.vim. One line per match, three fields with tabs between them:
+#   <full path>  <line>  <artifact-version>/<path inside the sources>:<line>:<column>:<text>
+# The text comes last: it is the one field that can hold a tab itself.
+# Nothing is printed for an empty query. The lists and the prompt of fzf: as in java-deps-files.
+query=$3
+[ -n "$query" ] || exit 0
+case "${FZF_PROMPT:-}" in
+    *"[all]"*) list=$2 ;;
+    *) list=$1 ;;
+esac
+[ -s "$list" ] || exit 0
+
+tab=$(printf '\t')
+tr '\n' '\0' <"$list" \
+    | xargs -0 rg --column --line-number --no-heading --color=never --smart-case \
+        --max-columns=300 --max-columns-preview \
+        --glob '!*.html' --glob '!*.md' --glob '!*.txt' --glob '!module-info.java' --glob '!package-info.java' \
+        -e "$query" -- \
+    | sed -E "s|^(.*/([^/]+)-sources)/([^:]*):([0-9]+):([0-9]+):(.*)\$|\\1/\\3${tab}\\4${tab}\\2/\\3:\\4:\\5:\\6|"

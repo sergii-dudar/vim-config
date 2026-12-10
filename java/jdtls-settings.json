@@ -1,0 +1,217 @@
+{
+  "java": {
+    "autobuild": {
+      "enabled": true
+    },
+    "cleanup": {
+      "actions": [
+        "renameFileToType",
+        "redundantIfCondition",
+        "redundantComparisonStatement",
+        "redundantFallingThroughBlockEnd",
+        "lambdaExpression",
+        "lambdaExpressionFromAnonymousClass",
+        "instanceofPatternMatch",
+        "switchExpression",
+        "useSwitchForInstanceofPattern",
+        "invertEquals",
+        "stringConcatToTextBlock",
+        "tryWithResource",
+        "redundantModifiers",
+        "redundantSuperCall",
+        "addOverride",
+        "addDeprecated",
+        "renameUnusedLocalVariables"
+      ]
+    },
+    "codeGeneration": {
+      "generateComments": false,
+      "hashCodeEquals": {
+        "useInstanceof": false,
+        "useJava7Objects": true
+      },
+      "insertionLocation": "afterCursor",
+      "toString": {
+        "codeStyle": "STRING_CONCATENATION",
+        "limitElements": 0,
+        "listArrayContents": true,
+        "skipNullValues": false,
+        "template": "${object.className}{${member.name()}=${member.value}, ${otherMembers}}"
+      },
+      "useBlocks": true
+    },
+    "compile": {
+      "nullAnalysis": {
+        "mode": "disabled",
+        "nonnull": [
+          "jakarta.annotation.Nonnull"
+        ],
+        "nullable": [
+          "jakarta.annotation.Nullable"
+        ]
+      }
+    },
+    "completion": {
+      "chain": {
+        "enabled": false
+      },
+      "enabled": true,
+      "engine": "ecj",
+      "favoriteStaticMembers": [
+        "java.lang.String",
+        "java.util.function.Function",
+        "org.assertj.core.api.Assertions",
+        "org.assertj.core.api.Assertions.*",
+        "org.assertj.core.api.Assertions.assertThat",
+        "org.assertj.core.api.Assertions.assertThatThrownBy",
+        "org.assertj.core.api.Assertions.assertThatExceptionOfType",
+        "org.assertj.core.api.Assertions.catchThrowable",
+        "Assertions.as",
+        "org.mockito.Mockito.*",
+        "org.mockito.Mockito.when",
+        "org.mockito.Mockito.verify",
+        "org.mockito.Mockito.times",
+        "org.mockito.Mockito.never",
+        "org.springframework.http.HttpHeaders.*",
+        "org.springframework.http.HttpStatus.*",
+        "org.springframework.http.MediaType.*",
+        "java.time.temporal.ChronoUnit.*",
+        "java.math.BigDecimal.*",
+        "org.apache.commons.collections4.CollectionUtils",
+        "org.apache.commons.collections4.IterableUtils",
+        "org.apache.commons.collections4.ComparatorUtils",
+        "org.apache.commons.collections4.EnumerationUtils",
+        "org.apache.commons.collections4.ArrayUtils",
+        "org.apache.commons.collections4.ListUtils",
+        "org.apache.commons.collections4.MapUtils",
+        "org.apache.commons.collections4.SetUtils",
+        "ua.raiffeisen.payments.infra.test.wiremock.util.MockUtil",
+        "ua.raiffeisen.payments.infra.test.core.util.TestUtil",
+        "ua.raiffeisen.payments.infra.test.wiremock.util.MockUtil",
+        "java.util.Optional.*"
+      ],
+      "filteredTypes": [
+        "com.sun.*",
+        "io.micrometer.shaded.*",
+        "java.awt.*",
+        "org.graalvm.*",
+        "jdk.*",
+        "sun.*",
+        "org.glassfish.jaxb.*",
+        "com.nimbusds.oauth2.*",
+        "org.apache.el.*",
+        "io.grpc.*"
+      ],
+      "importOrder": [
+        "",
+        "java",
+        "javax",
+        "#"
+      ],
+      "maxResults": 0,
+      "postfix": {
+        "enabled": true
+      }
+    },
+    "configuration": {
+      "maven": {
+        "lifecycleMappings": "~/dotfiles/work/maven/m2e-lifecycle-mappings.xml"
+      },
+      "updateBuildConfiguration": "disabled"
+    },
+    "contentProvider": {
+      "preferred": "fernflower"
+    },
+    "edit": {
+      "validateAllOpenBuffersOnChanges": false
+    },
+    "format": {
+      "comments": {
+        "enabled": false
+      },
+      "enabled": true,
+      "onType": {
+        "enabled": true
+      },
+      "settings": {
+        "profile": "Default",
+        "url": "~/dotfiles/work/formatter/eclipse-java-intellij-style.xml"
+      }
+    },
+    "home": "~/.sdkman/candidates/java/current",
+    "import": {
+      "exclusions": [
+        "**/.idea/**",
+        "**/.settings/**",
+        "**/.github/**",
+        "**/node_modules/**",
+        "**/.metadata/**",
+        "**/archetype-resources/**",
+        "**/META-INF/maven/**",
+        "**/.git/**",
+        "**/build/**",
+        "**/target/**",
+        "**/build/**"
+      ],
+      "gradle": {
+        "enabled": true,
+        "offline": {
+          "enabled": false
+        },
+        "wrapper": {
+          "enabled": true
+        }
+      },
+      "maven": {
+        "enabled": true,
+        "offline": {
+          "enabled": false
+        }
+      }
+    },
+    "inlayHints": {
+      "parameterNames": {
+        "enabled": "all"
+      }
+    },
+    "jdt": {
+      "ls": {
+        "javac": {
+          "enabled": "off"
+        },
+        "lombokSupport": {
+          "enabled": true
+        },
+        "protobufSupport": {
+          "enabled": true
+        }
+      }
+    },
+    "maven": {
+      "downloadSources": false
+    },
+    "maxConcurrentBuilds": 4,
+    "references": {
+      "includeDecompiledSources": true
+    },
+    "saveActions": {
+      "cleanup": false,
+      "organizeImports": false
+    },
+    "search": {
+      "scope": "all"
+    },
+    "signatureHelp": {
+      "description": {
+        "enabled": true
+      },
+      "enabled": true
+    },
+    "sources": {
+      "organizeImports": {
+        "starThreshold": 9999,
+        "staticStarThreshold": 9999
+      }
+    }
+  }
+}

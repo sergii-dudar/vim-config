@@ -1,0 +1,32 @@
+#!/bin/sh
+# Ask the Vim that owns this terminal to open a file: vim-edit <file> [line]
+#
+# For programs started in a terminal inside Vim (lazygit in the popup of <leader>gg): the file opens in that Vim
+# instead of in a nested editor. Uses Vim's terminal API (:help terminal-api); the receiving side is
+# g:Tapi_VimEdit in autoload/utils/terminal.vim. Outside a Vim terminal it falls back to a plain editor.
+file=$1
+line=${2:-0}
+
+if [ -z "$file" ]; then
+    echo "usage: vim-edit <file> [line]" >&2
+    exit 2
+fi
+
+if [ -z "$VIM_TERMINAL" ]; then
+    if [ "$line" -gt 0 ] 2>/dev/null; then
+        exec "${EDITOR:-vim}" "+$line" "$file"
+    fi
+    exec "${EDITOR:-vim}" "$file"
+fi
+
+case $file in
+    /*) ;;
+    *) file=$PWD/$file ;;
+esac
+case $line in
+    '' | *[!0-9]*) line=0 ;;
+esac
+
+# JSON string escaping: backslash and double quote
+escaped=$(printf '%s' "$file" | sed 's/\\/\\\\/g; s/"/\\"/g')
+printf '\033]51;["call","Tapi_VimEdit",["%s",%s]]\007' "$escaped" "$line" >/dev/tty

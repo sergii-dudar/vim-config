@@ -1,0 +1,19 @@
+#!/bin/sh
+# rg-query <rg arguments...> <query>: ripgrep for the last argument, no output when it is empty.
+#
+# For the live grep pickers (autoload/utils/pickers.vim): fzf appends the typed text as the last argument and
+# re-runs the command on every change. An empty text would make rg print every line of the tree, which is what
+# happens before the first key is typed.
+for query; do :; done
+[ -n "$query" ] || exit 0
+
+# drop the last argument: append the first n-1 again, then shift the original n away
+count=$#
+index=1
+for argument; do
+    [ "$index" -lt "$count" ] && set -- "$@" "$argument"
+    index=$((index + 1))
+done
+shift "$count"
+
+exec rg "$@" -e "$query"

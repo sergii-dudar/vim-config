@@ -1,0 +1,24 @@
+#!/bin/sh
+# java-deps-files <filtered-list> <all-list>
+#
+# The source files of the dependencies of a Java project, for the file picker of
+# autoload/modules/java/deps.vim. One line per file, three fields with tabs between them:
+#   <path inside the sources>  <artifact-version>  <full path>
+# A list holds one directory of unpacked sources per line. The prompt of fzf tells which list is meant: the
+# picker switches between them by changing its prompt ("[all]") and running this again.
+case "${FZF_PROMPT:-}" in
+    *"[all]"*) list=$2 ;;
+    *) list=$1 ;;
+esac
+[ -s "$list" ] || exit 0
+
+tab=$(printf '\t')
+tr '\n' '\0' <"$list" \
+    | xargs -0 fd --type f --color never \
+        --exclude '*.txt' --exclude '*.md' --exclude '*.MD' --exclude '*.mf' --exclude '*.MF' \
+        --exclude '*.html' --exclude '*.css' --exclude '*.js' --exclude '*.png' --exclude '*.gif' \
+        --exclude '*.jpg' --exclude '*.svg' --exclude '*.dtd' --exclude '*.factories' --exclude '*.imports' \
+        --exclude '*.Provider' --exclude module-info.java --exclude package-info.java \
+        --exclude DEPENDENCIES --exclude NOTICE --exclude LICENSE \
+        . \
+    | sed -E "s|^(.*/([^/]+)-sources)/(.*)\$|\\3${tab}\\2${tab}\\1/\\3|"
