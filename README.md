@@ -1,7 +1,7 @@
 # My Vim config
 
-The plain-Vim counterpart of the [Neovim config](../../../nvim/.config/nvim/README.md): the same keys and the same
-theme on Vim 9, without Lua. Smaller on purpose, and it starts in about 80 ms.
+The plain-Vim counterpart of my [Neovim config](https://github.com/sergii-dudar/dotfiles/tree/master/nvim/.config/nvim):
+the same keys and the same theme on Vim 9, without Lua. Smaller on purpose, and it starts in about 80 ms.
 
 ## Stack
 
@@ -30,10 +30,13 @@ theme on Vim 9, without Lua. Smaller on purpose, and it starts in about 80 ms.
 ## Install
 
 ```sh
-cd ~/dotfiles
-stow vim      # -> ~/.config/vim
+git clone https://github.com/sergii-dudar/vim-config.git ~/personal-config/vim-config
+ln -s ~/personal-config/vim-config ~/.config/vim
 vim           # the first start installs vim-plug and the plugins
 ```
+
+The language servers, the Java settings and the Java formatter are the ones of the Neovim config: for them the
+[dotfiles](https://github.com/sergii-dudar/dotfiles) must be installed too (`~/dotfiles`, `stow nvim`).
 
 On macOS use Homebrew's Vim (`brew install vim`): the one that ships with the system has no `+keymap` (Ukrainian
 layout) and no `+python3`. There must be no `~/.vimrc` and no `~/.vim/vimrc`, or Vim ignores `~/.config/vim`.

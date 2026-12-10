@@ -1,0 +1,23 @@
+# IDEA project files
+.idea
+.run
+*.iml
+*.iws
+*.ipr
+*.tgz
+**/.DS_Store
+
+# Build targets
+out/
+.vscode/
+build/
+target/
+**/main/resources/logback-extend.xml
+**/test/resources/application.properties
+**/venv
+**/DO_NOT_MODIFY_ANYTHING_IN_THIS_DIRECTORY
+**/LICENSE
+nvim.log
+
+!AGENTS.md
+!CLAUDE.md
