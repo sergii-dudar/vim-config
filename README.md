@@ -30,8 +30,9 @@ the same keys and the same theme on Vim 9, without Lua. Smaller on purpose, and 
 ## Install
 
 ```sh
-git clone https://github.com/sergii-dudar/vim-config.git ~/personal-config/vim-config
-ln -s ~/personal-config/vim-config ~/.config/vim
+git clone https://github.com/sergii-dudar/vim-config.git
+cd vim-config
+./install.sh  # links it as ~/.config/vim, wherever it was cloned to
 vim           # the first start installs vim-plug and the plugins
 ```
 
@@ -48,6 +49,7 @@ External tools: `git`, `fzf`, `rg`, `fd`, `bat`, a Nerd Font; optional `lazygit`
 
 ```
 vimrc        entry point
+install.sh   links this directory as ~/.config/vim
 config/      options, plugins (vim-plug), keymaps, autocmds
 plugins/     one file per area: plugin list, settings, keys
 autoload/    own modules, loaded on first use (utils/, modules/)
